@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HI I AM RABIN KHANAL</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #070a12;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Live Interactive Particle Wallpaper */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Main Glassmorphism Card Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.15);
+    }
+
+    .profile-img-container {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 18px;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.bio {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .link-card i {
+      font-size: 1.3rem;
+      transition: transform 0.3s ease;
+    }
+
+    .link-card:hover {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #0f172a;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4);
+      border-color: transparent;
+    }
+
+    .link-card:hover i {
+      transform: scale(1.15);
+    }
+
+    /* ADVANCED NEON CYBERPUNK ARCADE BOX */
+    .games-box {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(9, 13, 22, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(56, 189, 248, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .games-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ec4899, #38bdf8, #a855f7);
+    }
+
+    .games-box h2 {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+    }
+
+    .games-box h2 i {
+      font-size: 1.25rem;
+      color: #ec4899;
+      animation: neonGlow 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes neonGlow {
+      0% { transform: scale(1); filter: drop-shadow(0 0 2px #ec4899); }
+      100% { transform: scale(1.18); filter: drop-shadow(0 0 8px #ec4899); }
+    }
+
+    /* Tab Switcher Navigation */
+    .game-tabs {
+      display: flex;
+      background: rgba(10, 15, 28, 0.85);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 11px 8px;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #0b0f19;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+    }
+
+    .game-section {
+      display: none;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    .game-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scoreboard Dashboard */
+    .scoreboard {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+
+    .score-item span {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+
+    /* Tic Tac Toe UI */
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 220px;
+      margin: 12px auto;
+    }
+
+    .ttt-cell {
+      aspect-ratio: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .ttt-cell:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+    }
+
+    .ttt-cell.winning {
+      background: rgba(74, 222, 128, 0.25) !important;
+      border-color: #4ade80 !important;
+      animation: pulseWin 0.6s infinite alternate;
+    }
+
+    @keyframes pulseWin {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Rock Paper Scissors UI */
+    .choice-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: 2.1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .choice-btn span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+
+    .choice-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Snake Game UI */
+    #snakeCanvas {
+      background: #060911;
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      border-radius: 14px;
+      display: block;
+      margin: 12px auto;
+      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9), 0 0 18px rgba(56, 189, 248, 0.2);
+    }
+
+    .snake-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 150px;
+      margin: 12px auto 0;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(56, 189, 248, 0.3);
+      border-color: #38bdf8;
+      transform: scale(1.05);
+    }
+
+    /* Status & Controls Buttons */
+    .reset-btn {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.05));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .reset-btn:hover {
+      background: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .game-status {
+      font-size: 0.9rem;
+      margin-top: 10px;
+      color: #38bdf8;
+      font-weight: 600;
+      min-height: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Visitor Counter Badge */
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .visitor-badge i {
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Interactive Background Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Main Profile Container -->
+  <div class="container">
+    <div class="profile-img-container">
+      <!-- Embedded image data guaranteed to display locally or on GitHub Pages -->
+      <img src="profile.jpg" alt="Rabin Khanal" class="profile-img">
+    </div>
+
+    <h1>HI I AM RABIN KHANAL</h1>
+    <p class="bio">
+      I'm a BSc CSIT student from Nepal who enjoys building creative digital projects and exploring new technologies. I believe in continuous learning, solving real-world problems, and improving my skills through hands-on experience.<br><br>
+      This website is my personal space to share my projects, achievements, and journey as I grow in the world of technology. Thanks for visiting!
+    </p>
+
+    <!-- Social Media Links -->
+    <div class="links">
+      <a href="https://github.com/rabinkhanal077-cmd" target="_blank" class="link-card">
+        <i class="fa-brands fa-github"></i> GitHub
+      </a>
+
+      <a href="https://www.instagram.com/rabin05_11/" target="_blank" class="link-card">
+        <i class="fa-brands fa-instagram"></i> Instagram
+      </a>
+
+      <a href="https://www.facebook.com/rabin.khanal.103647" target="_blank" class="link-card">
+        <i class="fa-brands fa-facebook"></i> Facebook
+      </a>
+
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" class="link-card">
+        <i class="fa-brands fa-linkedin"></i> LinkedIn
+      </a>
+
+      <a href="mailto:rabinkhanal077@gmail.com" class="link-card">
+        <i class="fa-regular fa-envelope"></i> Contact Me
+      </a>
+    </div>
+
+    <!-- COOL ADVANCED NEON CYBERPUNK GAMES BOX -->
+    <div class="games-box">
+      <h2><i class="fa-solid fa-gamepad"></i> GAMES</h2>
+
+      <!-- Game Switcher Tabs -->
+      <div class="game-tabs">
+        <button class="tab-btn active" onclick="switchGame('ttt', event)">
+          <i class="fa-solid fa-xmark"></i> Tic-Tac-Toe
+        </button>
+        <button class="tab-btn" onclick="switchGame('rps', event)">
+          <i class="fa-solid fa-hand-back-fist"></i> RPS
+        </button>
+        <button class="tab-btn" onclick="switchGame('snake', event)">
+          <i class="fa-solid fa-staff-snake"></i> Snake
+        </button>
+      </div>
+
+      <!-- 1. Tic Tac Toe Section -->
+      <div class="game-section active" id="tttSection">
+        <div class="scoreboard">
+          <div class="score-item">You (X)<span id="ttt-wins">0</span></div>
+          <div class="score-item">Ties<span id="ttt-ties">0</span></div>
+          <div class="score-item">Bot (O)<span id="ttt-losses">0</span></div>
+        </div>
+
+        <div class="ttt-board" id="tttBoard">
+          <div class="ttt-cell" onclick="makeTTTMove(0)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(1)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(2)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(3)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(4)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(5)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(6)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(7)"></div>
+          <div class="ttt-cell" onclick="makeTTTMove(8)"></div>
+        </div>
+        <div class="game-status" id="tttStatus">Your turn! Tap any grid square.</div>
+        <button class="reset-btn" onclick="resetTTT()"><i class="fa-solid fa-rotate-right"></i> Reset Board</button>
+      </div>
+
+      <!-- 2. Rock Paper Scissors Section -->
+      <div class="game-section" id="rpsSection">
+        <div class="scoreboard">
+          <div class="score-item">Wins<span id="rps-wins">0</span></div>
+          <div class="score-item">Ties<span id="rps-ties">0</span></div>
+          <div class="score-item">Losses<span id="rps-losses">0</span></div>
+        </div>
+
+        <div class="choice-container">
+          <button class="choice-btn" onclick="playRPS('rock')">✊<span>Rock</span></button>
+          <button class="choice-btn" onclick="playRPS('paper')">📄<span>Paper</span></button>
+          <button class="choice-btn" onclick="playRPS('scissors')">✂️<span>Scissors</span></button>
+        </div>
+        <div class="game-status" id="rpsStatus">Choose your move to battle!</div>
+      </div>
+
+      <!-- 3. Snake Game Section -->
+      <div class="game-section" id="snakeSection">
+        <div class="scoreboard">
+          <div class="score-item">Current Score<span id="snake-current">0</span></div>
+          <div class="score-item">High Score<span id="snake-high">0</span></div>
+        </div>
+
+        <canvas id="snakeCanvas" width="260" height="180"></canvas>
+        <div class="game-status" id="snakeStatus">Use Arrow Keys or controls to move</div>
+        
+        <!-- Mobile/Touch Arrow Controls -->
+        <div class="snake-controls">
+          <div></div>
+          <button class="ctrl-btn" onclick="changeSnakeDir('UP')">▲</button>
+          <div></div>
+          <button class="ctrl-btn" onclick="changeSnakeDir('LEFT')">◄</button>
+          <button class="ctrl-btn" onclick="changeSnakeDir('DOWN')">▼</button>
+          <button class="ctrl-btn" onclick="changeSnakeDir('RIGHT')">►</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visitor Counter Badge -->
+    <div class="visitor-badge">
+      <i class="fa-solid fa-eye"></i>
+      <span>Profile Views: <span id="visitor-count">Loading...</span></span>
+    </div>
+
+    <footer>
+      © 2026 Rabin Khanal. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // Live Visitor Count Fetch
+    fetch('https://hits.seeyoufarm.com/api/count/incr/badge.json?url=https%3A%2F%2Frabinkhanal077-cmd.github.io&count_bg=%2338BDF8&title_bg=%230F172A&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false')
+      .then(response => response.json())
+      .then(data => {
+        let count = data.value || 1;
+        if (typeof count === 'string') {
+          count = count.replace(/k/gi, '000').replace(/m/gi, '000000');
+        }
+        document.getElementById('visitor-count').innerText = Number(count).toLocaleString('en-US');
+      })
+      .catch(() => {
+        document.getElementById('visitor-count').innerText = '1';
+      });
+
+    // Tab Switcher Logic
+    function switchGame(game, event) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.game-section').forEach(sec => sec.classList.remove('active'));
+
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+      }
+
+      if (game === 'ttt') {
+        document.getElementById('tttSection').classList.add('active');
+        clearInterval(snakeInterval);
+      } else if (game === 'rps') {
+        document.getElementById('rpsSection').classList.add('active');
+        clearInterval(snakeInterval);
+      } else if (game === 'snake') {
+        document.getElementById('snakeSection').classList.add('active');
+        startSnakeGame();
+      }
+    }
+
+    // 1. TIC TAC TOE LOGIC
+    let tttBoard = ["", "", "", "", "", "", "", "", ""];
+    let tttActive = true;
+    let tttWins = 0, tttTies = 0, tttLosses = 0;
+
+    const winningCombos = [
+      [0,1,2], [3,4,5], [6,7,8],
+      [0,3,6], [1,4,7], [2,5,8],
+      [0,4,8], [2,4,6]
+    ];
+
+    function makeTTTMove(index) {
+      if (tttBoard[index] !== "" || !tttActive) return;
+
+      tttBoard[index] = "X";
+      renderTTT();
+
+      let winCombo = checkTTTWin("X");
+      if (winCombo) {
+        document.getElementById('tttStatus').innerHTML = "<span style='color: #4ade80;'>🎉 You Won!</span>";
+        highlightTTTWin(winCombo);
+        tttWins++;
+        document.getElementById('ttt-wins').innerText = tttWins;
+        tttActive = false;
+        return;
+      }
+
+      if (tttBoard.every(cell => cell !== "")) {
+        document.getElementById('tttStatus').innerHTML = "<span style='color: #cbd5e1;'>🤝 It's a Draw!</span>";
+        tttTies++;
+        document.getElementById('ttt-ties').innerText = tttTies;
+        tttActive = false;
+        return;
+      }
+
+      document.getElementById('tttStatus').innerText = "Bot is thinking...";
+      setTimeout(botTTTMove, 350);
+    }
+
+    function botTTTMove() {
+      if (!tttActive) return;
+
+      let move = findBestTTTMove("O") ?? findBestTTTMove("X") ?? (tttBoard[4] === "" ? 4 : null);
+
+      if (move === null) {
+        let emptyIndices = tttBoard.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+        if (emptyIndices.length > 0) {
+          move = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+        }
+      }
+
+      if (move !== null && move !== undefined) {
+        tttBoard[move] = "O";
+        renderTTT();
+
+        let winCombo = checkTTTWin("O");
+        if (winCombo) {
+          document.getElementById('tttStatus').innerHTML = "<span style='color: #f87171;'>❌ Bot Won!</span>";
+          highlightTTTWin(winCombo);
+          tttLosses++;
+          document.getElementById('ttt-losses').innerText = tttLosses;
+          tttActive = false;
+          return;
+        }
+
+        if (tttBoard.every(cell => cell !== "")) {
+          document.getElementById('tttStatus').innerHTML = "<span style='color: #cbd5e1;'>🤝 It's a Draw!</span>";
+          tttTies++;
+          document.getElementById('ttt-ties').innerText = tttTies;
+          tttActive = false;
+          return;
+        }
+
+        document.getElementById('tttStatus').innerText = "Your turn!";
+      }
+    }
+
+    function findBestTTTMove(player) {
+      for (let combo of winningCombos) {
+        let count = combo.filter(i => tttBoard[i] === player).length;
+        let empty = combo.find(i => tttBoard[i] === "");
+        if (count === 2 && empty !== undefined) {
+          return empty;
+        }
+      }
+      return null;
+    }
+
+    function checkTTTWin(player) {
+      for (let combo of winningCombos) {
+        if (combo.every(idx => tttBoard[idx] === player)) {
+          return combo;
+        }
+      }
+      return null;
+    }
+
+    function highlightTTTWin(combo) {
+      const cells = document.querySelectorAll('.ttt-cell');
+      combo.forEach(idx => cells[idx].classList.add('winning'));
+    }
+
+    function renderTTT() {
+      const cells = document.querySelectorAll('.ttt-cell');
+      cells.forEach((cell, idx) => {
+        cell.innerText = tttBoard[idx];
+        if (tttBoard[idx] === "X") cell.style.color = "#38bdf8";
+        if (tttBoard[idx] === "O") cell.style.color = "#f87171";
+      });
+    }
+
+    function resetTTT() {
+      tttBoard = ["", "", "", "", "", "", "", "", ""];
+      tttActive = true;
+      document.getElementById('tttStatus').innerText = "Your turn! Tap any grid square.";
+      document.querySelectorAll('.ttt-cell').forEach(cell => cell.classList.remove('winning'));
+      renderTTT();
+    }
+
+    // 2. ROCK PAPER SCISSORS LOGIC
+    const rpsChoices = ['rock', 'paper', 'scissors'];
+    const rpsEmojis = { rock: '✊', paper: '📄', scissors: '✂️' };
+    let rpsWins = 0, rpsTies = 0, rpsLosses = 0;
+
+    function playRPS(player) {
+      const computer = rpsChoices[Math.floor(Math.random() * rpsChoices.length)];
+      const status = document.getElementById('rpsStatus');
+
+      if (player === computer) {
+        status.innerHTML = `You: ${rpsEmojis[player]} vs Bot: ${rpsEmojis[computer]}<br><span style="color: #cbd5e1;">🤝 It's a Tie!</span>`;
+        rpsTies++;
+        document.getElementById('rps-ties').innerText = rpsTies;
+      } else if (
+        (player === 'rock' && computer === 'scissors') ||
+        (player === 'paper' && computer === 'rock') ||
+        (player === 'scissors' && computer === 'paper')
+      ) {
+        status.innerHTML = `You: ${rpsEmojis[player]} vs Bot: ${rpsEmojis[computer]}<br><span style="color: #4ade80;">🎉 Victory!</span>`;
+        rpsWins++;
+        document.getElementById('rps-wins').innerText = rpsWins;
+      } else {
+        status.innerHTML = `You: ${rpsEmojis[player]} vs Bot: ${rpsEmojis[computer]}<br><span style="color: #f87171;">❌ Defeat!</span>`;
+        rpsLosses++;
+        document.getElementById('rps-losses').innerText = rpsLosses;
+      }
+    }
+
+    // 3. SNAKE GAME LOGIC
+    const snakeCanvas = document.getElementById('snakeCanvas');
+    const sCtx = snakeCanvas.getContext('2d');
+    const grid = 10;
+    let snake, food, dir, snakeScore = 0, snakeHighScore = 0, snakeInterval;
+
+    function startSnakeGame() {
+      clearInterval(snakeInterval);
+      snake = [{x: 130, y: 90}, {x: 120, y: 90}, {x: 110, y: 90}];
+      dir = 'RIGHT';
+      snakeScore = 0;
+      document.getElementById('snake-current').innerText = '0';
+      document.getElementById('snakeStatus').innerText = `Score: 0`;
+      spawnFood();
+      snakeInterval = setInterval(updateSnake, 160);
+    }
+
+    function spawnFood() {
+      food = {
+        x: Math.floor(Math.random() * (snakeCanvas.width / grid)) * grid,
+        y: Math.floor(Math.random() * (snakeCanvas.height / grid)) * grid
+      };
+    }
+
+    function changeSnakeDir(newDir) {
+      if (newDir === 'LEFT' && dir !== 'RIGHT') dir = 'LEFT';
+      if (newDir === 'UP' && dir !== 'DOWN') dir = 'UP';
+      if (newDir === 'RIGHT' && dir !== 'LEFT') dir = 'RIGHT';
+      if (newDir === 'DOWN' && dir !== 'UP') dir = 'DOWN';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') changeSnakeDir('LEFT');
+      if (e.key === 'ArrowUp') changeSnakeDir('UP');
+      if (e.key === 'ArrowRight') changeSnakeDir('RIGHT');
+      if (e.key === 'ArrowDown') changeSnakeDir('DOWN');
+    });
+
+    function updateSnake() {
+      let head = { ...snake[0] };
+      if (dir === 'LEFT') head.x -= grid;
+      if (dir === 'UP') head.y -= grid;
+      if (dir === 'RIGHT') head.x += grid;
+      if (dir === 'DOWN') head.y += grid;
+
+      if (
+        head.x < 0 || head.x >= snakeCanvas.width || 
+        head.y < 0 || head.y >= snakeCanvas.height ||
+        snake.some(segment => head.x === segment.x && head.y === segment.y)
+      ) {
+        document.getElementById('snakeStatus').innerHTML = `<span style="color:#f87171;">💥 Game Over! Final: ${snakeScore}</span>`;
+        if (snakeScore > snakeHighScore) {
+          snakeHighScore = snakeScore;
+          document.getElementById('snake-high').innerText = snakeHighScore;
+        }
+        startSnakeGame();
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        snakeScore++;
+        document.getElementById('snake-current').innerText = snakeScore;
+        document.getElementById('snakeStatus').innerText = `Score: ${snakeScore}`;
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      sCtx.fillStyle = '#060911';
+      sCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+      sCtx.fillStyle = '#ec4899';
+      sCtx.fillRect(food.x, food.y, grid - 1, grid - 1);
+
+      snake.forEach((part, index) => {
+        sCtx.fillStyle = index === 0 ? '#38bdf8' : '#0284c7';
+        sCtx.fillRect(part.x, part.y, grid - 1, grid - 1);
+      });
+    }
+
+    // Particle Canvas Animation
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray = [];
+    const numberOfParticles = 80;
+    let mouse = { x: null, y: null, radius: 140 };
+
+    window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+    });
+    window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', () => { resizeCanvas(); init(); });
+    resizeCanvas();
+
+    class Particle {
+      constructor(x, y, directionX, directionY, size) {
+        this.x = x; this.y = y;
+        this.directionX = directionX; this.directionY = directionY;
+        this.size = size;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+      }
+
+      update() {
+        if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+        if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+
+        if (mouse.x != null && mouse.y != null) {
+          let dx = mouse.x - this.x;
+          let dy = mouse.y - this.y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < mouse.radius) {
+            const force = (mouse.radius - distance) / mouse.radius;
+            const moveX = (dx / distance) * force * 3;
+            const moveY = (dy / distance) * force * 3;
+            this.x += moveX;
+            this.y += moveY;
+          }
+        }
+
+        this.x += this.directionX;
+        this.y += this.directionY;
+        this.draw();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      for (let i = 0; i < numberOfParticles; i++) {
+        let size = (Math.random() * 2) + 1;
+        let x = Math.random() * (canvas.width - size * 2) + size * 2;
+        let y = Math.random() * (canvas.height - size * 2) + size * 2;
+        let directionX = (Math.random() * 0.8) - 0.4;
+        let directionY = (Math.random() * 0.8) - 0.4;
+
+        particlesArray.push(new Particle(x, y, directionX, directionY, size));
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          let dx = particlesArray[a].x - particlesArray[b].x;
+          let dy = particlesArray[a].y - particlesArray[b].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 110) {
+            let opacity = 1 - (distance / 110);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${opacity * 0.25})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+      }
+      connect();
+    }
+
+    init();
+    animate();
+  </script>
+</body>
+</html>
