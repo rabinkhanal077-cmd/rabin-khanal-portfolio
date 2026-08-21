@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>i am rabinkhanal</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --color-black: #000000;
+      --color-card-bg: #000000;
+      --color-mid-gray: #27272a;
+      --color-light-gray: #a1a1aa;
+      --color-white: #ffffff;
+      --color-border: #27272a;
+      --color-gold: #ffd700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Entire Website Background is Pure Full White */
+    html, body {
+      background-color: #ffffff !important;
+      color: var(--color-light-gray);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar for Live Time and Nepali Date */
+    .top-info-bar {
+      background-color: var(--color-black);
+      color: var(--color-white);
+      font-size: 0.85rem;
+      padding: 8px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--color-mid-gray);
+      position: relative;
+      z-index: 11;
+    }
+
+    .top-info-bar i {
+      color: var(--color-white);
+      margin-right: 6px;
+    }
+
+    .top-info-item {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* Animated Waving Accurate Nepali Flag */
+    .nepal-flag-animated {
+      height: 22px;
+      width: auto;
+      margin-right: 10px;
+      filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.4));
+      animation: wave 2.5s ease-in-out infinite alternate;
+      transform-origin: left center;
+    }
+
+    @keyframes wave {
+      0% {
+        transform: rotate(0deg) skewY(0deg);
+      }
+      50% {
+        transform: rotate(-2deg) skewY(-1deg);
+      }
+      100% {
+        transform: rotate(2deg) skewY(1deg);
+      }
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--color-black);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      border-bottom: 1px solid var(--color-mid-gray);
+      position: relative;
+      z-index: 10;
+    }
+
+    .navbar nav a {
+      color: var(--color-light-gray);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar nav a:hover {
+      color: var(--color-white);
+    }
+
+    /* Main Container */
+    .hero-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px 80px 20px;
+      position: relative;
+      background-color: #ffffff;
+    }
+
+    /* Himalayan Silhouette Design on Top Header */
+    .himalayan-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(255,255,255,1) 100%),
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 320' preserveAspectRatio='none'%3E%3Cpath fill='%23111111' opacity='0.15' d='M0,224L120,192L240,256L360,128L480,224L600,96L720,224L840,160L960,288L1080,128L1200,224L1200,0L0,0Z'%3E%3C/path%3E%3Cpath fill='%23000000' opacity='0.25' d='M0,160L150,224L300,96L450,256L600,128L750,224L900,96L1050,192L1200,128L1200,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: top center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Solid Black Profile Card */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      background-color: var(--color-black) !important;
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 48px 36px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      margin-top: 20px;
+    }
+
+    /* WELCOME Title in White */
+    .welcome-title {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      color: var(--color-white) !important;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Bio Description in White */
+    p.bio {
+      color: var(--color-white) !important;
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background-color: #121212;
+      border: 1px solid var(--color-border);
+      color: var(--color-white);
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .link-card i {
+      font-size: 1.2rem;
+      color: var(--color-white);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .link-card:hover {
+      background-color: var(--color-white);
+      border-color: var(--color-white);
+      color: var(--color-black);
+      transform: translateY(-2px);
+    }
+
+    .link-card:hover i {
+      color: var(--color-black);
+      transform: scale(1.1);
+    }
+
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #121212;
+      border: 1px solid var(--color-border);
+      color: var(--color-light-gray);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .visitor-badge i {
+      color: var(--color-white);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--color-light-gray);
+    }
+
+    @media (max-width: 480px) {
+      .top-info-bar {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Bar with Accurate Animated Nepali Flag -->
+  <div class="top-info-bar">
+    <div class="top-info-item">
+      <!-- High Quality Vector SVG Flag of Nepal -->
+      <svg class="nepal-flag-animated" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Blue Border Base -->
+        <polygon points="0,0 95,57 32,57 85,115 0,115" fill="#003893" />
+        <!-- Crimson Red Inner Flag -->
+        <polygon points="4,7 82,53 26,53 74,108 4,108" fill="#DC143C" />
+        <!-- Crescent Moon -->
+        <path d="M 16,33 A 10,10 0 0,0 34,33 A 10,10 0 1,1 16,33 Z" fill="#FFFFFF" />
+        <circle cx="25" cy="35" r="2.5" fill="#FFFFFF" />
+        <!-- Sun -->
+        <circle cx="25" cy="82" r="7" fill="#FFFFFF" />
+      </svg>
+      <span id="nepali-date">Loading Nepali Date...</span>
+    </div>
+    <div class="top-info-item">
+      <i class="fa-regular fa-clock"></i>
+      <span id="live-clock">00:00:00 AM</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <nav>
+      <a href="#about">About</a>
+      <a href="#links">Links</a>
+      <a href="mailto:rabinkhanal077@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="hero-container">
+    <div class="himalayan-header"></div>
+
+    <div class="container">
+      <div class="welcome-title">WELCOME</div>
+      <h1>HI, I AM RABIN KHANAL</h1>
+      
+      <p class="bio">
+        I’m Rabin Khanal, a BSc CSIT student passionate about technology, creativity, and continuous learning. I enjoy exploring new ideas, building meaningful projects, and growing my skills through practical experience.
+      </p>
+
+      <div class="links" id="links">
+        <a href="https://github.com/rabinkhanal11" target="_blank" class="link-card">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+
+        <a href="https://www.instagram.com/rabin05_11/" target="_blank" class="link-card">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+
+        <a href="https://www.facebook.com/rabin.khanal.103647" target="_blank" class="link-card">
+          <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" class="link-card">
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+
+        <a href="mailto:rabinkhanal077@gmail.com" class="link-card">
+          <i class="fa-regular fa-envelope"></i> Contact Me
+        </a>
+      </div>
+
+      <div class="visitor-badge">
+        <i class="fa-solid fa-eye"></i>
+        <span>Profile Views: <span id="visitor-count">Loading...</span></span>
+      </div>
+
+      <footer>
+        © 2026 Rabin Khanal. All rights reserved.
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Live Digital Clock
+    function updateClock() {
+      const now = new Date();
+      let timeString = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      document.getElementById('live-clock').innerText = timeString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Bikram Sambat (BS) Nepali Date Converter
+    function getNepaliDate() {
+      const today = new Date();
+      
+      const refAD = new Date(2024, 0, 1);
+      let bsYear = 2080;
+      let bsMonth = 8;
+      let bsDay = 16;
+
+      const nepaliMonths = [
+        "Baisakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin",
+        "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra"
+      ];
+
+      const daysInMonthTable = {
+        2080: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2081: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2082: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30],
+        2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2084: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30],
+        2085: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30]
+      };
+
+      const diffTime = today - refAD;
+      let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      while (diffDays > 0) {
+        let currentMonthDays = daysInMonthTable[bsYear] ? daysInMonthTable[bsYear][bsMonth] : 30;
+        if (bsDay + diffDays <= currentMonthDays) {
+          bsDay += diffDays;
+          diffDays = 0;
+        } else {
+          diffDays -= (currentMonthDays - bsDay + 1);
+          bsDay = 1;
+          bsMonth++;
+          if (bsMonth > 11) {
+            bsMonth = 0;
+            bsYear++;
+          }
+        }
+      }
+
+      return `${nepaliMonths[bsMonth]} ${bsDay}, ${bsYear} BS`;
+    }
+
+    document.getElementById('nepali-date').innerText = getNepaliDate();
+
+    // Visitor Counter API
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/rabinkhanal077-cmd_github_io_visits')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('visitor-count').innerText = Number(data.value).toLocaleString('en-US');
+      })
+      .catch(() => {
+        document.getElementById('visitor-count').innerText = '1';
+      });
+  </script>
+</body>
+</html>
